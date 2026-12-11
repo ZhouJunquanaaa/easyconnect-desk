@@ -29,18 +29,19 @@ jobs:
         run: |
           TAG="${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}"
           echo "tag_name=$TAG" >> "$GITHUB_OUTPUT"
-          if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" \
-              --draft \
-              --title "EasyConnect Desk $TAG" \
-              --notes $'## EasyConnect Desk '"$TAG"$'\n\n- 纯 Rust 用户态 `smoltcp` TCP/IP 协议栈，零虚拟网卡，与 Clash Verge TUN 模式无冲突共存\n- 自动锁定物理网卡并绕过 Clash Fake-IP 解析 VPN 网关\n- 内置 Clash Verge Rev 全局扩展脚本与 Merge YAML 一键生成、系统 PAC 自动链式分流、macOS SSH 托管配置\n- 明亮浅色桌面端（支持亮/暗色切换），内置 Ed25519 签名热更新\n\n> macOS 首次打开如提示「已损坏」或未签名，可执行 `xattr -cr "/Applications/EasyConnect Desk.app"` 或右键选择「打开」。'
-          fi
-          RELEASE_ID=$(gh api "repos/${{ github.repository }}/releases" --jq ".[] | select(.tag_name == \"$TAG\") | .id" | head -n 1)
+          BODY=$'## EasyConnect Desk '"$TAG"$'\n\n- 纯 Rust 用户态 `smoltcp` TCP/IP 协议栈，零虚拟网卡，与 Clash Verge TUN 模式无冲突共存\n- 自动锁定物理网卡并绕过 Clash Fake-IP 解析 VPN 网关\n- 内置 Clash Verge Rev 全局扩展脚本与 Merge YAML 一键生成、系统 PAC 自动链式分流、macOS SSH 托管配置\n- 明亮浅色桌面端（支持亮/暗色切换），内置 Ed25519 签名热更新\n\n> macOS 首次打开如提示「已损坏」或未签名，可执行 `xattr -cr "/Applications/EasyConnect Desk.app"` 或右键选择「打开」。'
+          RELEASE_ID=$(gh api "repos/${{ github.repository }}/releases" --jq ".[] | select(.tag_name == \"$TAG\" or .name == \"EasyConnect Desk $TAG\") | .id" | head -n 1 || true)
           if [ -z "$RELEASE_ID" ]; then
-            echo "Failed to resolve release_id for $TAG" >&2
-            exit 1
+            RELEASE_ID=$(gh api -X POST "repos/${{ github.repository }}/releases" \
+              -f tag_name="$TAG" \
+              -f name="EasyConnect Desk $TAG" \
+              -f body="$BODY" \
+              -F draft=true \
+              -F prerelease=false \
+              --jq '.id')
           fi
           echo "release_id=$RELEASE_ID" >> "$GITHUB_OUTPUT"
+          echo "Resolved draft release_id=$RELEASE_ID for $TAG"
 
   build-tauri:
     needs: create-release
