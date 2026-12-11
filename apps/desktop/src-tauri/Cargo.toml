@@ -1,0 +1,27 @@
+[package]
+name = "ec-desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "EasyConnect Desk — 纯 Rust 用户态 EasyConnect VPN 客户端（零虚拟网卡，完美兼容 Clash Verge TUN）"
+
+[lib]
+name = "ec_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+ec-core = { path = "../../../crates/ec-core" }
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-updater = "2"
+tauri-plugin-process = "2"
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+parking_lot.workspace = true
+async-trait.workspace = true
+base64.workspace = true
