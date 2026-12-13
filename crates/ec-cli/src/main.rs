@@ -17,7 +17,7 @@ use tracing_subscriber::prelude::*;
 #[command(
     name = "ec-connect",
     version,
-    about = "EasyConnect VPN 第三方开源客户端（纯 Rust 用户态协议栈，零虚拟网卡，完美兼容 Clash Verge TUN）"
+    about = "EasyConnect VPN 第三方非商用客户端（纯 Rust 用户态协议栈，零虚拟网卡，完美兼容 Clash Verge TUN）"
 )]
 struct Cli {
     /// 配置文件路径（默认自动加载 ~/.config/easyconnect-desk/config.toml）

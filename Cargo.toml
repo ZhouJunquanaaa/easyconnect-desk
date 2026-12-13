@@ -9,7 +9,7 @@ members = [
 [workspace.package]
 version = "0.1.0"
 edition = "2021"
-license = "AGPL-3.0-only"
+license = "PolyForm-Noncommercial-1.0.0"
 authors = ["EasyConnect Desk Contributors"]
 
 [workspace.dependencies]

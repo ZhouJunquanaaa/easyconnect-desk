@@ -1,6 +1,6 @@
 # EasyConnect Desk
 
-第三方开源 EasyConnect VPN 客户端（纯 Rust 内核 + Tauri v2 桌面端 + CLI），**专为与 Clash Verge Rev / Mihomo / Surge 的 TUN 模式长期共存而设计**。
+第三方 EasyConnect VPN 客户端（纯 Rust 内核 + Tauri v2 桌面端 + CLI，源码公开、禁止商用），**专为与 Clash Verge Rev / Mihomo / Surge 的 TUN 模式长期共存而设计**。
 
 ## 核心特性
 
@@ -75,8 +75,13 @@ GitHub Actions 会自动在 macOS (ARM64/x64)、Windows (x64) 和 Linux (x64) �
 
 ## 免责声明
 
-本项目为个人学习研究用途的第三方开源实现，与深信服公司无关。请遵守所在网络的使用规定，所有账号凭据仅保存在本机。
+本项目为个人学习研究用途的第三方非商用实现，与深信服公司无关。请遵守所在网络的使用规定，所有账号凭据仅保存在本机。
 
 ## 许可证
 
-[AGPL-3.0-only](LICENSE)
+本项目采用 [PolyForm Noncommercial License 1.0.0](LICENSE)（`PolyForm-Noncommercial-1.0.0`）许可协议：
+
+- **允许**：个人使用、学习研究、教学与非营利组织场景下的自由使用、修改与分发。
+- **禁止商用**：严禁任何形式的商业用途（包括但不限于售卖、收费打包分发、商业服务/SaaS 集成或商业企业内部使用）。如需商业授权，请先联系作者。
+- **保留声明**：分发或基于本项目修改时，必须附带 [LICENSE](LICENSE) 与 [NOTICE](NOTICE) 中的版权声明：
+  `Required Notice: Copyright (c) 2026 EasyConnect Desk Contributors (https://github.com/ZhouJunquanaaa/easyconnect-desk)`
